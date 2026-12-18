@@ -1,0 +1,7 @@
+import fs from 'node:fs/promises';import vm from 'node:vm';import assert from 'node:assert/strict';
+import {normalizeSheet} from '../web/import-core.js';
+const sandbox={Buffer,Uint8Array,ArrayBuffer,TextDecoder,TextEncoder,console};vm.createContext(sandbox);vm.runInContext(await fs.readFile(new URL('../web/vendor/xlsx.full.min.js',import.meta.url),'utf8'),sandbox);
+const bytes=await fs.readFile(process.argv[2]);console.log('Reading the full master with the same Excel parser used by Update data…');
+const wb=sandbox.XLSX.read(bytes,{type:'buffer',dense:true,sheets:'MASTER DATA',cellHTML:false,cellText:false,cellFormula:false,cellStyles:false,raw:true}),ws=wb.Sheets['MASTER DATA'],dense=ws['!data']||ws,range=sandbox.XLSX.utils.decode_range(ws['!ref']);
+const {metadata:m}=normalizeSheet({getCell:(r,c)=>(Array.isArray(dense)?dense[r]?.[c]:ws[sandbox.XLSX.utils.encode_cell({r,c})])?.v??null,lastRow:range.e.r,date1904:!!wb.Workbook?.WBProps?.date1904,fileName:'MASTER THEFT LIST-2025-2026.xlsx',sheetName:'MASTER DATA'});
+assert.equal(m.rowCount,151305);assert.equal(m.totals.checked,593207);assert.equal(m.totals.detected,87642);assert.ok(Math.abs(m.totals.assessment-3414028076.6390457)<.01);assert.equal(m.ncRows,32568);assert.equal(m.missingAssessment,52799);console.log(JSON.stringify({result:'PASS full Excel import',rows:m.rowCount,totals:m.totals,nc:m.ncRows,missingAssessment:m.missingAssessment,period:m.periodLabel}));

@@ -1,0 +1,13 @@
+import fs from 'node:fs/promises';
+import zlib from 'node:zlib';
+import crypto from 'node:crypto';
+import {COLUMNS,normalizeSheet} from '../web/import-core.js';
+const root=new URL('../',import.meta.url),web=new URL('web/',root),dist=new URL('dist/',root);
+const payload=JSON.parse(zlib.gunzipSync(await fs.readFile(new URL('records.json.gz',web))));
+const {metadata}=normalizeSheet({getCell:(r,c)=>r===0?COLUMNS[c]?.[1]:payload.rows[r-1]?.[c],lastRow:payload.rows.length,fileName:'MASTER THEFT LIST-2025-2026.xlsx',sheetName:'MASTER DATA'});
+metadata.fields=payload.fields;metadata.uploadedAt=null;metadata.asOf=payload.asOf;const seedFile=await fs.readFile(new URL('records.json.gz',web));metadata.compressedBytes=seedFile.length;metadata.sha256=crypto.createHash('sha256').update(seedFile).digest('hex');
+const assets={};const types={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.gz':'application/gzip','.txt':'text/plain; charset=utf-8','.csv':'text/csv; charset=utf-8'};
+async function walk(directory,relative=''){for(const item of await fs.readdir(directory,{withFileTypes:true})){const path=relative+item.name;if(item.isDirectory())await walk(new URL(item.name+'/',directory),path+'/');else{const body=await fs.readFile(new URL(item.name,directory)),ext=item.name.slice(item.name.lastIndexOf('.')),binary=['.gz','.png'].includes(ext);assets['/'+path]={type:types[ext]||'application/octet-stream',binary,body:binary?body.toString('base64'):body.toString('utf8')};}}}
+await walk(web);assets['/template.csv']={type:'text/csv; charset=utf-8',binary:false,body:'\uFEFF'+COLUMNS.map(x=>x[1]).join(',')+'\r\n'};
+await fs.mkdir(new URL('server/',dist),{recursive:true});await fs.mkdir(new URL('.openai/',dist),{recursive:true});const targetConfig=(await fs.readFile(new URL('web/target-settings.js',root),'utf8')).replaceAll('export ','');const handler=(await fs.readFile(new URL('worker/handler.js',root),'utf8')).replace("import {DEFAULT_TARGET_SETTINGS,validateTargetSettings} from '../web/target-settings.js';",'').replace('export function makeHandler','function makeHandler');
+await fs.writeFile(new URL('server/index.js',dist),`const ASSETS=${JSON.stringify(assets)};\nconst SEED=${JSON.stringify(metadata)};\n${targetConfig}\n${handler}\nexport default makeHandler(ASSETS,SEED);\n`);await fs.copyFile(new URL('.openai/hosting.json',root),new URL('.openai/hosting.json',dist));await fs.writeFile(new URL('server/seed-meta.json',dist),JSON.stringify(metadata));console.log('Built persistent upload dashboard with',metadata.rowCount,'seed source rows.');
