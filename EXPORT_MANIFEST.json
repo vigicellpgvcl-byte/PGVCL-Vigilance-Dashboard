@@ -1,0 +1,16 @@
+{
+  "title": "PGVCL Vigilance Dashboard \u2014 View and Download",
+  "source_commit": "e4c582d9b714bc469146cc5046314a62cb07b14f",
+  "export_date": "2026-12-18",
+  "live_site_changed": false,
+  "live_master_included": false,
+  "seed": "One synthetic demo row",
+  "changes_for_export": [
+    "Live project identity replaced with placeholder",
+    "Raw legacy master and Area Division lookup replaced with demo fixtures",
+    "Added handover documents and demo generator",
+    "Expanded gitignore"
+  ],
+  "verified": "122 tests passed; build passed with demo seed",
+  "external_authentication": "Requires migration; Sites identity is not portable"
+}

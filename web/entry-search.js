@@ -1,0 +1,4 @@
+import {fullCircleName} from './circle-names.js';
+const fields=['sr','consumer','consumerName','employee','empid','employeeKey','feeder','feederCode','feederKey','squad','sourceSquad','squadCombination','circle','sourceCircle','areaCircle','areaDivision','subdivision','division','category','section','modus','prm','driveType','assessment','caseAssessment'];
+export function entryMatches(row,query){const term=String(query??'').trim().toLowerCase();if(!term)return true;const values=fields.map(key=>String(row[key]??''));for(const key of ['circle','sourceCircle','areaCircle'])values.push(String(fullCircleName(row[key])??''));if(row.date!=null&&Number.isFinite(Number(row.date)))values.push(new Date(Date.UTC(1899,11,30)+Number(row.date)*86400000).toISOString().slice(0,10));return values.join(' | ').toLowerCase().includes(term);}
+export function searchEntries(rows,query){return rows.filter(row=>entryMatches(row,query));}

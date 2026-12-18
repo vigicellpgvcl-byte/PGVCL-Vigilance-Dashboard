@@ -1,0 +1,67 @@
+/* Consistent report presentation; no changes to report populations or calculations. */
+.report-directory{margin:0 0 22px;border:1px solid #d6e1ee;border-radius:14px;background:#fff;box-shadow:0 5px 18px #263b5a06;overflow:hidden}
+.report-directory>summary{display:flex;align-items:center;gap:14px;cursor:pointer;padding:17px 20px;list-style:none;min-height:60px;background:linear-gradient(110deg,#fff,#f0f6fc)}
+.report-directory>summary::-webkit-details-marker{display:none}.directory-label{font-size:16px;font-weight:750;color:#233e5c}.directory-current{margin-left:auto;padding:6px 12px;background:#e7eff9;color:#315a84;border-radius:7px;font-size:14px;font-weight:650}
+.directory-chevron{width:9px;height:9px;border-right:2px solid #5d7590;border-bottom:2px solid #5d7590;transform:rotate(45deg);margin:0 3px 4px 5px}.report-directory[open] .directory-chevron{transform:rotate(225deg);margin-bottom:0}
+.report-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px;border-top:1px solid #e0e7f1}
+.report-choice{display:flex;align-items:center;gap:14px;min-height:76px;padding:16px;text-align:left;background:#fff;border:1px solid #dce4ef;border-radius:11px;color:#294560;text-decoration:none;font:650 15px/1.4 system-ui,sans-serif;box-shadow:none;transition:border-color .18s,background .18s,box-shadow .18s}
+.report-choice .nav-icon{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:11px;background:#eaf2fb;color:#356c9c}.report-choice svg{width:24px;height:24px}
+.report-choice:nth-child(3n+2) .nav-icon{background:#e6f4ef;color:#168477}.report-choice:nth-child(3n) .nav-icon{background:#f0eafa;color:#7c59a2}
+.report-choice:hover{background:#f5f9ff;border-color:#88aace;box-shadow:0 5px 14px #31577e0c}.report-choice.selected{background:#edf5fd;border-color:#477cae;box-shadow:inset 0 0 0 1px #477cae}.report-choice:focus-visible,.report-directory summary:focus-visible{outline:3px solid #159b9e;outline-offset:-3px}
+body:not(.overview-view) header{border-left:4px solid #3979a6}body[data-report=employee] header,body[data-report=category] header{border-left-color:#198d83}body[data-report=targets] header,body[data-report=section] header{border-left-color:#8260ae}
+body:not(.overview-view) .filters{border-top:3px solid #376c99;border-radius:14px;background:#fff;padding:20px 22px;box-shadow:0 5px 20px #28476505}
+body:not(.overview-view) .filter-top h2{font-size:18px}body:not(.overview-view) .filter-grid label{font-size:14px;font-weight:650;letter-spacing:0;color:#52657b}
+body:not(.overview-view) input,body:not(.overview-view) select{min-height:44px;font-size:14px;border-radius:8px;background:#fbfcff}
+body:not(.overview-view) .report-panel{border-top:4px solid #3e6f9a;border-radius:15px;box-shadow:0 6px 22px #263b5a08}
+body:not(.overview-view) .report-panel>.panel-head{padding:0 24px 18px;border-bottom:1px solid #e6edf5;align-items:center;gap:18px;margin-bottom:0}
+body:not(.overview-view) .report-panel .panel-head h2{font-size:23px;line-height:1.35;color:#284765}
+body:not(.overview-view) .report-actions{display:flex;flex-wrap:wrap;gap:8px}body:not(.overview-view) .report-actions button{min-height:44px;font-size:14px;padding:10px 14px}
+body:not(.overview-view) .report-actions .primary{background:#2c658e;border-color:#2c658e;color:white}
+body:not(.overview-view) .entry-list-search{background:#f5f8fc;border-color:#dce5f0;border-radius:10px;font-size:14px;margin:18px 24px;padding:14px 16px}
+body:not(.overview-view) .entry-list-search input{margin-top:9px;min-height:46px;background:white}
+body:not(.overview-view) .table-wrap table{font-size:15px;font-variant-numeric:tabular-nums}
+body:not(.overview-view) .table-wrap table th{font-size:14px;line-height:1.4;padding:14px 13px;background:#eaf0f8;color:#344f70;vertical-align:middle}
+body:not(.overview-view) .table-wrap table td{font-size:15px;line-height:1.45;padding:13px;vertical-align:middle;border-bottom:1px solid #e8edf4}
+body:not(.overview-view) .table-wrap table tbody tr:nth-child(even){background:#f8fafd}body:not(.overview-view) .table-wrap table tbody tr:hover{background:#edf5fc}
+body:not(.overview-view) .pagination{padding:16px 24px;gap:14px;font-size:14px}.pagination button{min-height:42px;font-size:14px}
+body:not(.overview-view) .card{border-radius:13px;padding:19px 17px;min-height:120px}body:not(.overview-view) .card .label{font-size:14px;line-height:1.4}body:not(.overview-view) .card .value{font-size:28px;margin-top:15px}
+body:not(.overview-view) .panel-head h2{font-size:19px}body:not(.overview-view) .bar-label,body:not(.overview-view) .bar-num{font-size:13px}body:not(.overview-view) .bar-row{min-height:30px}
+/* Keep headings, periods, units, selection counts and warnings. Remove explanatory prose. */
+#subtitle,.scope-policy,.panel-head>div>p,.report-help-line,.entry-list-search small,#targetScope,.target-basis,.target-footnote,.section-basis,#jointSummaryPanel>p,.cumulative-sheet>p,.cumulative-basis,#cumulativeNote,.annual-note,#annualAsOf,.annual-workspace>.panel-head p,.annual-chart>p,.annual-type>p,main>footer{display:none!important}
+body:not(.overview-view) .card .meta{display:none}.report-panel .eyebrow{display:none}.report-journey{display:none!important}
+.complete-report-view .intro,.complete-report-view #basis,.complete-report-view #squadSummaryPanel>p,.complete-report-view #entriesPanel>p:not(#count):not(#entrySearchCount),.complete-report-view .entry-list-search small{display:none!important}
+.complete-report-view .panel{border-radius:15px;box-shadow:0 5px 20px #263b5a07}.complete-report-view h2{font-size:22px}.complete-report-view .complete-filters label{font-size:14px}.complete-report-view .table-wrap table{font-size:15px}.complete-report-view .table-wrap th{font-size:14px;background:#eaf0f8;color:#344f70}.complete-report-view .table-wrap td{padding:13px}.complete-report-view .table-wrap tbody tr:nth-child(even){background:#f8fafd}.complete-report-view .actions button{font-size:14px;min-height:44px}
+.comparison-clean-view .intro p,.comparison-clean-view .panel>p,.comparison-clean-view .cards p{display:none!important}
+@media(max-width:1100px){.report-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body:not(.overview-view) .report-panel>.panel-head{align-items:flex-start;flex-direction:column}body:not(.overview-view) .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.report-directory>summary{padding:14px;gap:8px}.directory-label{font-size:15px}.directory-current{font-size:13px;padding:5px 8px}.report-card-grid{padding:12px;gap:9px}.report-choice{flex-direction:column;align-items:flex-start;gap:9px;min-height:112px;padding:13px;font-size:14px}.report-choice .nav-icon{width:37px;height:37px;flex-basis:37px;border-radius:9px}body:not(.overview-view) .report-panel>.panel-head{padding:0 16px 16px}body:not(.overview-view) .report-panel .panel-head h2{font-size:21px}body:not(.overview-view) .entry-list-search{margin:15px;padding:13px}body:not(.overview-view) .report-actions{width:100%}body:not(.overview-view) .report-actions button{flex:1;min-width:100px}body:not(.overview-view) .cards{grid-template-columns:repeat(2,minmax(0,1fr))}body:not(.overview-view) .card .value{font-size:25px}body:not(.overview-view) .filters{padding:17px}body:not(.overview-view) .pagination{padding:14px 16px;flex-wrap:wrap}.complete-report-view h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.report-choice{transition:none}}
+@media print{.report-directory{display:none!important}body:not(.overview-view) .table-wrap table th,body:not(.overview-view) .table-wrap table td{font-size:10px;padding:6px}body:not(.overview-view) .report-panel>.panel-head{padding:0 0 12px}body:not(.overview-view) .card .value{font-size:20px}}
+/* Essential units stay visible even when descriptive captions are suppressed. */
+body:not(.overview-view) .card:nth-child(4) .meta{display:block;font-size:0}
+body:not(.overview-view) .card:nth-child(4) .meta::after{content:'₹ lakh';font-size:13px;color:inherit}
+#annualWorkspace>.annual-heading p,#annualWorkspace>.panel-head p,.annual-combined>p,.complete-report-view .panel>p:not([id]),.complete-report-view .cards article p{display:none!important}
+body:not(.overview-view) .chart-grid.secondary .panel:last-child{display:none}
+body:not(.overview-view) .chart-grid.secondary{grid-template-columns:1fr}
+/* Annual overview summaries and checking-month trend belong only to Overview. */
+body:not(.overview-view) #annualWorkspace,
+body:not(.overview-view) .monthly-trend-panel{display:none!important}
+body:not(.overview-view) .chart-grid:has(>.monthly-trend-panel){grid-template-columns:minmax(0,1fr)}
+/* Four summary boxes after removal of the NC source-row KPI. */
+body:not(.overview-view):not(.complete-report-view) #cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:750px){body:not(.overview-view):not(.complete-report-view) #cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Source-row diagnostics are not part of the report presentation. */
+#scope,#dataBadge{display:none!important}
+/* Assessment profile is omitted from Connection Category only. */
+body[data-report="category"] .chart-grid.secondary{display:none!important}
+/* Assessment profile is hidden throughout the dashboard; calculations are retained. */
+.chart-grid.secondary:has(#bandChart){display:none!important}
+.overview-circle-filter{display:none}
+.overview-view .overview-circle-filter{display:flex;align-items:center;gap:20px;justify-content:space-between;padding:17px 22px;margin:0 0 20px;border:1px solid #cfdeeb;border-left:4px solid #2d7896;border-radius:12px;background:linear-gradient(110deg,#fff,#edf7fa)}
+.overview-circle-filter label{font-size:16px;font-weight:700;color:#294963;letter-spacing:0}
+.overview-circle-filter select{width:min(100%,340px);height:46px;margin:0;background:white;font-size:16px;border-color:#b8ccdf}
+@media(max-width:600px){.overview-view .overview-circle-filter{align-items:stretch;flex-direction:column;gap:10px;padding:16px}.overview-circle-filter select{width:100%}}
+@media print{.overview-circle-filter{display:none!important}}
+.section-detection-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.section-detection-totals article{padding:18px;background:#f2f7fb;border:1px solid #d4e1ec;border-top:3px solid #527db3;border-radius:10px}.section-detection-totals article:nth-child(2){border-top-color:#169c93}.section-detection-totals article:last-child{background:#edf7f6;border-top-color:#247079}.section-detection-totals h3{font-size:1rem;margin:0 0 10px;color:#36526c}.section-detection-totals strong{font-size:1.65rem;color:#183b59}@media(max-width:650px){.section-detection-totals{grid-template-columns:1fr}}
+/* Section analysis keeps one report table below its comparison chart. */
+.section-report-view #sectionCompareTable,.section-report-view .chart-grid{display:none!important}
+.rail .fy strong{display:block;font-size:15px;line-height:1.45;color:#fff;font-weight:650}.rail .fy #sidebarPeriod{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:#e2dcea;letter-spacing:0}
